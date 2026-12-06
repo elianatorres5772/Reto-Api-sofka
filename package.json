@@ -3,9 +3,13 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+"scripts": {
+  "postinstall": "serenity-bdd update",
+  "clean": "rimraf target",
+  "test:execute": "cucumber-js",
+  "test:report": "serenity-bdd run --features ./features",
+  "test": "failsafe clean test:execute test:report"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -17,7 +21,7 @@
     }
   },
   "packageManager": "pnpm@12.26.0",
-  "type": "module",
+  "type": "commonjs",
   "devDependencies": {
     "@cucumber/cucumber": "^13.3.0",
     "@serenity-js/assertions": "^3.49.1",
