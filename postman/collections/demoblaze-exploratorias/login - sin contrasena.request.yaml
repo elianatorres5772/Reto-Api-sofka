@@ -1,0 +1,8 @@
+$kind: http-request
+url: https://api.demoblaze.com/login
+method: POST
+body:
+  type: json
+  content: '{"username":"qa_empty_pass_1"}'
+examples: .resources/login - sin contrasena.resources/examples
+order: 5000

@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: https://api.demoblaze.com/login
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: "{\r
+
+      \  \"username\": \"\",\r
+
+      \  \"password\": \"dGVzdA==\"\r
+
+      }"
+response:
+  statusCode: 500
+  statusText: ""
+  headers:
+    :status: "500"
+    content-type: text/html; charset=utf-8
+    x-cloud-trace-context: b5c056fe8e21d0c1bdb28697dce5af23
+    date: Sun, 06 Dec 2026 18:54:06 GMT
+    server: Google Frontend
+    content-length: "265"
+  body:
+    type: html
+    content: |
+      <!doctype html>
+      <html lang=en>
+      <title>500 Internal Server Error</title>
+      <h1>Internal Server Error</h1>
+      <p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
+order: 1000
