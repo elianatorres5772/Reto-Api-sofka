@@ -1,0 +1,16 @@
+$kind: http-request
+url: https://api.demoblaze.com/signup
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \  \"username\": \"\",\r
+
+    \  \"password\": \"dGVzdA==\"\r
+
+    }"
+examples: .resources/signup - usuario vacio.resources/examples
+order: 1000

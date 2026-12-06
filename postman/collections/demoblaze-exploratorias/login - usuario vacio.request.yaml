@@ -1,0 +1,16 @@
+$kind: http-request
+url: https://api.demoblaze.com/login
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \  \"username\": \"\",\r
+
+    \  \"password\": \"dGVzdA==\"\r
+
+    }"
+examples: .resources/login - usuario vacio.resources/examples
+order: 2000

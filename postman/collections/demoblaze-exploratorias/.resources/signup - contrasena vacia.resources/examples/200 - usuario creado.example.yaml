@@ -1,0 +1,29 @@
+$kind: http-example
+request:
+  url: https://api.demoblaze.com/signup
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: "{\r
+
+      \"username\":\"qa_empty_pass_1\",\r
+
+      \"password\":\"\"\r
+
+      }"
+response:
+  statusCode: 200
+  statusText: ""
+  headers:
+    :status: "200"
+    content-type: application/json
+    x-cloud-trace-context: 2c6abe76c7036f3b877e362563f1a386
+    date: Sun, 06 Dec 2026 18:58:06 GMT
+    server: Google Frontend
+    content-length: "3"
+  body:
+    type: json
+    content: '""'
+order: 1000
