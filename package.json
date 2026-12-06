@@ -11,7 +11,8 @@
     "test": "node scripts/test.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "report:publish": "node scripts/publish-report.mjs"
   },
   "keywords": [],
   "author": "",

@@ -42,6 +42,7 @@ Sin `.env`, se usan esos mismos valores por defecto.
 | `pnpm test`         | Ejecuta los escenarios y genera el reporte HTML (recomendado)  |
 | `pnpm test:execute` | Solo ejecuta los escenarios (limpia `target/` antes)           |
 | `pnpm test:report`  | Genera el reporte HTML a partir de la última ejecución         |
+| `pnpm report:publish` | Publica el último reporte en GitHub Pages (rama `gh-pages`)  |
 | `pnpm lint`         | Analiza el código con ESLint                                   |
 | `pnpm format`       | Formatea el código con Prettier                                |
 | `pnpm format:check` | Verifica que el código cumpla el formato de Prettier           |
@@ -50,12 +51,23 @@ Sin `.env`, se usan esos mismos valores por defecto.
 
 ### Reporte
 
-Después de `pnpm test`, abre el reporte:
+El último reporte publicado está en **https://elianatorres5772.github.io/Reto-Api-sofka/**
+
+Para verlo en local, después de `pnpm test` abre:
 
 ```bash
 start target/site/serenity/index.html   # Windows
 open target/site/serenity/index.html    # macOS
 ```
+
+Para publicar un reporte nuevo:
+
+```bash
+pnpm test
+pnpm report:publish
+```
+
+`report:publish` reemplaza el contenido de la rama `gh-pages` por el reporte de `target/site/serenity`. Esa rama solo contiene el reporte, sin el código del proyecto.
 
 ## Escenarios cubiertos
 
@@ -97,7 +109,8 @@ src/
     ├── parameters.ts             # Tipos de parámetro de Cucumber ({actor}, {pronoun})
     └── serenity.config.ts         # Reporteros y timeout
 scripts/
-└── test.mjs                       # Ejecuta los escenarios y siempre genera el reporte
+├── test.mjs                       # Ejecuta los escenarios y siempre genera el reporte
+└── publish-report.mjs             # Publica el reporte en GitHub Pages
 postman/
 └── collections/demoblaze-exploratorias/  # Pruebas exploratorias con la evidencia de los hallazgos
 ```
