@@ -12,7 +12,7 @@ When('{pronoun} sign(s) up through the signup service', async (actor: Actor) => 
 
 When('{pronoun} sign(s) up again with the same credentials', async (actor: Actor) => {
   const credentials = await actor.answer(notes<AccountNotes>().get('credentials'));
-  await actor.attemptsTo(SignUp.with(credentials), SignUp.with(credentials));
+  await actor.attemptsTo(SignUp.with(credentials));
 });
 
 Then('the response body should be empty', async () => {

@@ -8,7 +8,7 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ['cucumber.js', 'scripts/**/*.mjs'],
+    files: ['cucumber.js'],
     languageOptions: { globals: globals.node },
   },
   prettier,

@@ -11,7 +11,7 @@ Feature: Demoblaze signup service
     And the response body should be empty
 
   Scenario: Try to sign up a user that already exists
-    Given the user has a new username with password "Qa12345*"
+    Given the user is already registered with password "Qa12345*"
     When they sign up again with the same credentials
     Then the response status code should be 200
     And the response should have the error message "This user already exist."
