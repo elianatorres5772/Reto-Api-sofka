@@ -6,9 +6,9 @@
 "scripts": {
   "postinstall": "serenity-bdd update",
   "clean": "rimraf target",
-  "test:execute": "cucumber-js",
+  "test:execute": "rimraf target && cucumber-js",
   "test:report": "serenity-bdd run --features ./features",
-  "test": "failsafe clean test:execute test:report"
+  "test": "failsafe test:execute test:report"
 },
   "keywords": [],
   "author": "",
