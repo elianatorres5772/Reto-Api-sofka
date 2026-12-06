@@ -8,7 +8,6 @@ export class Credentials {
     return new Credentials(`qa_user_${Date.now()}`, password);
   }
 
-
   toRequestBody() {
     return {
       username: this.username,

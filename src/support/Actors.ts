@@ -1,12 +1,9 @@
 import { Actor, Cast, TakeNotes } from '@serenity-js/core';
 import { CallAnApi } from '@serenity-js/rest';
-import { config } from './config';
+import { httpClient } from './httpClient';
 
 export class Actors implements Cast {
   prepare(actor: Actor): Actor {
-    return actor.whoCan(
-      CallAnApi.at(config.apiUrl),
-      TakeNotes.usingAnEmptyNotepad(),
-    );
+    return actor.whoCan(CallAnApi.using(httpClient), TakeNotes.usingAnEmptyNotepad());
   }
 }

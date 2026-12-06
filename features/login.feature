@@ -21,3 +21,13 @@ Feature: Demoblaze login service
     When the user logs in as a non-existent user with password "Qa12345*"
     Then the response status code should be 200
     And the response should have the error message "User does not exist."
+
+  Scenario: Log in sending only the password
+    When the user logs in sending only the password
+    Then the response status code should be 200
+    And the response should have the error message "Bad parameter, missing username"
+
+  Scenario: Log in without credentials
+    When the user logs in without credentials
+    Then the response status code should be 200
+    And the response should have the error message "Bad parameter, missing username"

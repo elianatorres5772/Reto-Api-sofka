@@ -1,0 +1,115 @@
+CONCLUSIONES - PRUEBAS DE LOS SERVICIOS /signup Y /login DE DEMOBLAZE
+=====================================================================
+
+1. ALCANCE
+----------
+Se automatizaron 7 escenarios sobre la API publica https://api.demoblaze.com
+usando TypeScript, Cucumber y Serenity/JS con el patron Screenplay:
+
+  /signup (2 escenarios)
+    - Registro de un usuario nuevo.
+    - Registro de un usuario que ya existe.
+
+  /login (5 escenarios)
+    - Inicio de sesion con usuario y contrasena correctos.
+    - Inicio de sesion con contrasena incorrecta.
+    - Inicio de sesion con un usuario que no existe.
+    - Inicio de sesion enviando solo la contrasena.
+    - Inicio de sesion sin credenciales.
+
+Todos los escenarios pasan. Cada escenario crea su propio usuario con un nombre
+unico (qa_user_<timestamp>), por lo que son independientes entre si y se pueden
+ejecutar varias veces sin limpiar datos.
+
+
+2. ENTRADAS Y SALIDAS
+---------------------
+Todas las peticiones son POST con un body JSON:
+  {"username": "<usuario>", "password": "<contrasena en Base64>"}
+
+  Caso                        Entrada                               Status  Salida
+  --------------------------  ------------------------------------  ------  -------------------------------------------
+  Signup usuario nuevo        username unico, contrasena valida     200     "" (cuerpo vacio)
+  Signup usuario existente    username ya registrado                200     {"errorMessage":"This user already exist."}
+  Login correcto              username y contrasena registrados     200     "Auth_token: <token>"
+  Login contrasena errada     username registrado, otra contrasena  200     {"errorMessage":"Wrong password."}
+  Login usuario inexistente   username nunca registrado             200     {"errorMessage":"User does not exist."}
+  Login solo contrasena       sin username, contrasena valida       200     {"errorMessage":"Bad parameter, missing username"}
+  Login sin credenciales      body sin username ni password         200     {"errorMessage":"Bad parameter, missing username"}
+
+El detalle de cada peticion y respuesta (URL, body enviado, status y body recibido)
+queda registrado en el reporte de Serenity: target/site/serenity/index.html
+
+
+3. HALLAZGOS
+------------
+Ademas de los escenarios automatizados, se hicieron pruebas exploratorias con
+datos vacios y parametros faltantes, documentadas en la coleccion de Postman
+postman/collections/demoblaze-exploratorias (cada peticion guarda la respuesta real
+como evidencia). Se encontraron estos comportamientos:
+
+  3.1 Errores de negocio con HTTP 200 (severidad: media)
+      Usuario duplicado, contrasena incorrecta, usuario inexistente y parametros
+      faltantes responden 200 con un cuerpo {"errorMessage": "..."}.
+      Impacto: un cliente que se guie por el status code interpreta un error como
+      un exito. Lo esperado seria un codigo 4xx (400, 401 o 409 segun el caso).
+
+  3.2 Se acepta una contrasena vacia (severidad: alta)
+      /signup registra un usuario con contrasena vacia y /login le entrega un token
+      con esa misma contrasena vacia.
+      Impacto: permite crear cuentas sin proteccion. Es un riesgo de seguridad.
+
+  3.3 Un usuario vacio produce un error 500 (severidad: alta)
+      Enviar "username": "" a /signup o a /login devuelve una pagina HTML de
+      "Internal Server Error" en lugar de un error de validacion.
+      Impacto: la API no valida la entrada, falla de forma no controlada y responde
+      HTML en un servicio que normalmente responde JSON.
+
+  3.4 Mensaje de error incorrecto en login sin contrasena (severidad: baja)
+      Si se envia solo el usuario, /login responde "Bad parameter, missing username",
+      cuando lo que falta es la contrasena.
+      Impacto: el mensaje confunde a quien integra el servicio.
+
+  3.5 Inconsistencias menores en las respuestas (severidad: baja)
+      - "This user already exist." tiene un error gramatical (deberia ser "exists").
+      - /signup responde "missing username or password" y /login "missing username"
+        para el mismo caso (sin credenciales).
+      - El login exitoso devuelve el token como texto plano ("Auth_token: ...") y no
+        como JSON, a diferencia de las respuestas de error.
+
+
+4. OBSERVACIONES TECNICAS
+-------------------------
+  - La API espera la contrasena codificada en Base64, igual que la envia el cliente
+    web de Demoblaze. No esta documentado; se dedujo inspeccionando el sitio.
+    Base64 es una codificacion, no un cifrado: cualquiera que intercepte la peticion
+    puede obtener la contrasena original.
+  - Como el status code no distingue exito de error, las validaciones se hacen sobre
+    el cuerpo de la respuesta: vacio en un registro exitoso, "Auth_token" en un login
+    exitoso y "errorMessage" en los casos de error.
+  - En algunas ejecuciones hubo fallas intermitentes de resolucion DNS
+    (ENOTFOUND api.demoblaze.com), atribuibles a la red local y no a la API.
+
+
+5. RECOMENDACIONES
+------------------
+  - Validar que usuario y contrasena no esten vacios y responder 400 con un mensaje
+    claro (corrige 3.2 y 3.3).
+  - Usar status codes coherentes con el resultado: 400 para parametros invalidos,
+    401 para credenciales incorrectas y 409 para usuario duplicado (3.1).
+  - Unificar y corregir los mensajes de error, y devolver el token en formato JSON
+    (3.4 y 3.5).
+  - Documentar el contrato de la API, incluida la codificacion Base64 de la contrasena.
+  - Cuando se corrijan los defectos, agregar escenarios que validen el comportamiento
+    esperado para evitar regresiones.
+  - Integrar las pruebas a un pipeline de CI para que se ejecuten en cada cambio y el
+    reporte quede disponible como evidencia.
+
+
+6. CONCLUSION
+-------------
+Los flujos principales de registro e inicio de sesion funcionan correctamente. Sin
+embargo, la API tiene debilidades en la validacion de entradas, dos de ellas de
+severidad alta (contrasena vacia aceptada y error 500 con usuario vacio), y en el uso
+de los status codes HTTP. Recomiendo corregir primero las validaciones de entrada,
+porque afectan la seguridad y la estabilidad del servicio.

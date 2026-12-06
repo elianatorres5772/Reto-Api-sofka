@@ -3,13 +3,16 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-"scripts": {
-  "postinstall": "serenity-bdd update",
-  "clean": "rimraf target",
-  "test:execute": "rimraf target && cucumber-js",
-  "test:report": "serenity-bdd run --features ./features",
-  "test": "failsafe test:execute test:report"
-},
+  "scripts": {
+    "postinstall": "serenity-bdd update",
+    "clean": "rimraf target",
+    "test:execute": "rimraf target && cucumber-js",
+    "test:report": "serenity-bdd run --features ./features",
+    "test": "node scripts/test.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -24,6 +27,7 @@
   "type": "commonjs",
   "devDependencies": {
     "@cucumber/cucumber": "^13.3.0",
+    "@eslint/js": "^10.0.1",
     "@serenity-js/assertions": "^3.49.1",
     "@serenity-js/console-reporter": "^3.49.1",
     "@serenity-js/core": "^3.49.1",
@@ -31,10 +35,15 @@
     "@serenity-js/rest": "^3.49.1",
     "@serenity-js/serenity-bdd": "^3.49.1",
     "@types/node": "^26.6.11",
+    "axios": "^1.20.0",
     "dotenv": "^18.0.10",
-    "npm-failsafe": "^1.4.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
     "rimraf": "^6.1.4",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
   }
 }
